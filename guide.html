@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maelekezo & Umuhimu | COVERPAGE GENERATOR IAA</title>
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================================
+           HERO HEADER (BACKGROUND IMAGE + BLUE OVERLAY + WAVES)
+           ========================================================= */
+        .guide-hero {
+            position: relative;
+            background-image:
+                linear-gradient(155deg, rgba(11, 59, 96, 0.90) 0%, rgba(16, 78, 128, 0.84) 60%, rgba(9, 44, 74, 0.94) 100%),
+                url('bg.jpg'),
+                url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding-bottom: 65px;
+            overflow: hidden;
+        }
+
+        .wave-svg {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            pointer-events: none;
+        }
+
+        /* TOP NAVBAR */
+        .top-nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            background: #ffffff;
+        }
+
+        .brand-text {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            color: #ff5964;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-lang {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            color: #ffffff;
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        .btn-lang:hover {
+            background: #ffffff;
+            color: #0b3b60;
+        }
+
+        .btn-back {
+            background: #d9232e;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(217, 35, 46, 0.35);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #b91c25;
+            transform: translateY(-1px);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 18px auto 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            margin: 0 0 12px 0;
+            line-height: 1.25;
+        }
+
+        .hero-content p {
+            font-size: 0.96rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* =========================================================
+           MAIN CONTENT CONTAINER
+           ========================================================= */
+        .container {
+            width: 100%;
+            max-width: 1040px;
+            margin: -25px auto 40px auto;
+            padding: 0 18px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px 26px;
+            box-shadow: 0 10px 30px rgba(11, 59, 96, 0.07);
+            border-top: 4px solid #0b3b60;
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #eef4fb;
+            padding-bottom: 12px;
+        }
+
+        .section-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #0b3b60;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .section-badge.red {
+            background: #d9232e;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: #0b3b60;
+        }
+
+        /* GRID YA HATUA ZA KUTUMIA (STEPS) */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .step-item {
+            background: #f8fbff;
+            border: 1px solid #dce8f7;
+            border-left: 4px solid #0b3b60;
+            border-radius: 12px;
+            padding: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .step-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(11, 59, 96, 0.08);
+        }
+
+        .step-num {
+            display: inline-block;
+            background: #0b3b60;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+        }
+
+        .step-item h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.02rem;
+            color: #0b3b60;
+            font-weight: 700;
+        }
+
+        .step-item p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* PRO TIPS BOX */
+        .tips-box {
+            margin-top: 22px;
+            background: #fff8f8;
+            border: 1px solid #f8d4d6;
+            border-left: 4px solid #d9232e;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .tips-box h4 {
+            margin: 0 0 10px 0;
+            color: #d9232e;
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .tips-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* GRID YA UMUHIMU (BENEFITS) */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .benefit-card {
+            background: #ffffff;
+            border: 1.5px solid #e2ecf7;
+            border-radius: 14px;
+            padding: 20px 18px;
+            text-align: left;
+            position: relative;
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eef5fc;
+            color: #0b3b60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b60;
+        }
+
+        .benefit-card p {
+            margin: 0;
+            font-size: 0.86rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* CTA BOX CHINI */
+        .cta-banner {
+            background: linear-gradient(135deg, #0b3b60 0%, #15558a 100%);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(11, 59, 96, 0.22);
+        }
+
+        .cta-banner h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .cta-banner p {
+            margin: 0 0 20px 0;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-cta-go {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            color: #0b3b60;
+            text-decoration: none;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+        }
+
+        .btn-cta-go:hover {
+            background: #d9232e;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           FOOTER & CREATOR SIGNATURE
+           ========================================================= */
+        .site-footer {
+            background: #082944;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 26px 18px;
+            margin-top: auto;
+            border-top: 4px solid #d9232e;
+        }
+
+        .site-footer .inst-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .creator-credit {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+        }
+
+        .creator-credit span {
+            color: #ff5964;
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .top-nav {
+                padding: 16px 14px;
+            }
+
+            .brand-text {
+                font-size: 0.82rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .section-card {
+                padding: 22px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="guide-hero">
+        <nav class="top-nav">
+            <a href="index.html" class="brand">
+                <img src="logo.jpg" alt="IAA Logo"
+                    onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+                <div class="brand-text">COVERPAGE GENERATOR <span>IAA</span></div>
+            </a>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-lang" onclick="toggleLanguage()">
+                    🌐 <span id="langBtnText">ENGLISH</span>
+                </button>
+                <a href="index.html" class="btn-back" data-i18n="nav_back">&#8592; Rudi Kwenye Fomu</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-pill" data-i18n="hero_pill">INSTITUTE OF ACCOUNTANCY ARUSHA • MWONGOZO RASMI</div>
+            <h1 data-i18n="hero_title">Namna ya Kutumia & Umuhimu Wake</h1>
+            <p data-i18n="hero_sub">
+                Jifunze hatua rahisi za kutengeneza Cover Page za kazi binafsi (Individual) na za kikundi (Group
+                Assignment) zenye viwango vinavyokubalika katika kampasi zote za Chuo cha Uhasibu Arusha (IAA).
+            </p>
+        </div>
+
+        <!-- Wave Divider -->
+        <svg class="wave-svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,40 C360,110 1080,-20 1440,50 L1440,100 L0,100 Z" fill="#f4f7fb"></path>
+        </svg>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- SEHEMU YA 1: NAMNA YA KUTUMIA KWA USAHIHI -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-badge">1</div>
+                <h2 data-i18n="sec1_title">Namna ya Kutumia Mfumo kwa Usahihi</h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step1_tag">HATUA YA 1</span>
+                    <h3 data-i18n="step1_title">Chagua Aina ya Kazi (Individual / Group)</h3>
+                    <p data-i18n="step1_desc">
+                        Juu ya fomu, bonyeza <strong>Individual Work</strong> ikiwa ni kazi yako binafsi, au
+                        <strong>Group Work</strong> ikiwa ni kazi ya kikundi yenye wanachama wengi.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step2_tag">HATUA YA 2</span>
+                    <h3 data-i18n="step2_title">Chagua Kampasi Yako ya IAA</h3>
+                    <p data-i18n="step2_desc">
+                        Chagua kampasi unayosoma (<strong>Babati, Arusha Main, Dar es Salaam, Dodoma,</strong> au
+                        <strong>Songea</strong>) ili kichwa cha karatasi kionyeshe kampasi sahihi.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step3_tag">HATUA YA 3</span>
+                    <h3 data-i18n="step3_title">Jaza Taarifa za Mwanafunzi au Kikundi</h3>
+                    <p data-i18n="step3_desc">
+                        Kwa <em>Individual</em>, weka Jina Kamili na Namba ya Usajili (mfano:
+                        <code>BTCCIT-03-0542-2025</code>).
+                        Kwa <em>Group</em>, weka namba ya kikundi, majina ya wanakikundi wote, na chagua kama unahitaji
+                        safu ya <strong>Signature</strong>.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step4_tag">HATUA YA 4</span>
+                    <h3 data-i18n="step4_title">Weka Taarifa za Somo & Mhadhiri</h3>
+                    <p data-i18n="step4_desc">
+                        Jaza Kozi (Programme), Jina la Somo (Module Name), Kodi ya Somo (mfano: <code>ITT 04101</code>),
+                        Cheo na Jina la Mhadhiri (Facilitator), Muhula (Semester), na Mwaka wa Masomo.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step5_tag">HATUA YA 5</span>
+                    <h3 data-i18n="step5_title">Andika Swali (Si Lazima)</h3>
+                    <p data-i18n="step5_desc">
+                        Ikiwa mhadhiri ametoa swali la kazi, liandike kwenye kisanduku cha <strong>Question</strong>.
+                        Litajipanga vizuri chini ya karatasi yako. Kama hakuna swali, pacha wazi.
+                    </p>
+                </div>
+
+                <div class="step-item">
+                    <span class="step-num" data-i18n="step6_tag">HATUA YA 6</span>
+                    <h3 data-i18n="step6_title">Kagua & Pakua PDF</h3>
+                    <p data-i18n="step6_desc">
+                        Bonyeza <strong>Submit & Generate Cover Page</strong>. Kagua karatasi yako ya A4 kwenye skrini,
+                        kisha bonyeza <strong>Download PDF</strong> kuhifadhi faili tayari kwa kuprinti au kuunganisha
+                        na
+                        kazi yako.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h4 data-i18n="tips_title">Vidokezo Muhimu kwa Usahihi Zaidi:</h4>
+                <ul>
+                    <li data-i18n="tip1">Hakikisha Namba ya Usajili (Registration Number) imeandikwa kwa usahihi na
+                        herufi kubwa bila kukosea tarakimu.</li>
+                    <li data-i18n="tip2">Kwa kazi za kikundi (Group Work), hakikisha kila mwanakikundi aliyechangia
+                        ameorodheshwa kabla ya kupakua PDF.</li>
+                    <li data-i18n="tip3">Mfumo unahifadhi taarifa zako za Individual kwenye simu/kompyuta yako ili
+                        ukirudi tena zijazwe moja kwa moja (Auto-fill).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEHEMU YA 2: UMUHIMU WA MFUMO HUU -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-badge red">2</div>
+                <h2 data-i18n="sec2_title">Umuhimu wa COVERPAGE GENERATOR IAA</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#9201;</div>
+                    <h3 data-i18n="ben1_title">Unaokoa Muda</h3>
+                    <p data-i18n="ben1_desc">
+                        Badala ya kupoteza dakika nyingi kupanga mistari, mipaka (borders), na nembo kwenye MS Word,
+                        unapata Cover Page kamili ndani ya sekunde 30.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128196;</div>
+                    <h3 data-i18n="ben2_title">Mpangilio Rasmi wa Chuo (A4)</h3>
+                    <p data-i18n="ben2_desc">
+                        Unatumia fonti rasmi ya kitaaluma (<strong>Times New Roman</strong>), nembo sahihi ya IAA, na
+                        vipimo halisi vya karatasi ya A4 vilivyopangwa kwa usawa.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128101;</div>
+                    <h3 data-i18n="ben3_title">Jedwali Safi la Kikundi</h3>
+                    <p data-i18n="ben3_desc">
+                        Unajenga jedwali la wanakikundi lenye namba za mfululizo (S/N), majina, namba za usajili, na
+                        sehemu ya kusaini (Signature) bila kuharibu mpangilio wa ukurasa.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128241;</div>
+                    <h3 data-i18n="ben4_title">Inafanya Kazi Kwenye Simu & PC</h3>
+                    <p data-i18n="ben4_desc">
+                        Hata kama huna kompyuta karibu, unaweza kutumia simu yako ya mkononi kutengeneza PDF na kwenda
+                        kuprinti moja kwa moja stationery.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <div class="cta-banner">
+            <h3 data-i18n="cta_title">Uko Tayari Kutengeneza Cover Page Yako?</h3>
+            <p data-i18n="cta_desc">Rudi kwenye fomu sasa na uandae kazi yako kwa haraka na ubora wa hali ya juu.</p>
+            <a href="index.html" class="btn-cta-go">
+                <span data-i18n="cta_btn">ANZA SASA</span>
+                <span>&#8594;</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER WITH CREATOR NAME -->
+    <footer class="site-footer">
+        <div class="inst-name">COVERPAGE GENERATOR IAA • INSTITUTE OF ACCOUNTANCY ARUSHA</div>
+        <div class="creator-credit">
+            <span style="color:#ffffff; font-weight:600;" data-i18n="created_label">IMETENGENEZWA NA:</span>
+            <span>ZEPHANIA KENEDY (ZEPOX KENNY)</span>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'sw';
+
+        const dictionary = {
+            sw: {
+                nav_back: "← Rudi Kwenye Fomu",
+                hero_pill: "INSTITUTE OF ACCOUNTANCY ARUSHA • MWONGOZO RASMI",
+                hero_title: "Namna ya Kutumia & Umuhimu Wake",
+                hero_sub: "Jifunze hatua rahisi za kutengeneza Cover Page za kazi binafsi (Individual) na za kikundi (Group Assignment) zenye viwango vinavyokubalika katika kampasi zote za Chuo cha Uhasibu Arusha (IAA).",
+                sec1_title: "Namna ya Kutumia Mfumo kwa Usahihi",
+                step1_tag: "HATUA YA 1",
+                step1_title: "Chagua Aina ya Kazi (Individual / Group)",
+                step1_desc: "Juu ya fomu, bonyeza Individual Work ikiwa ni kazi yako binafsi, au Group Work ikiwa ni kazi ya kikundi yenye wanachama wengi.",
+                step2_tag: "HATUA YA 2",
+                step2_title: "Chagua Kampasi Yako ya IAA",
+                step2_desc: "Chagua kampasi unayosoma (Babati, Arusha Main, Dar es Salaam, Dodoma, au Songea) ili kichwa cha karatasi kionyeshe kampasi sahihi.",
+                step3_tag: "HATUA YA 3",
+                step3_title: "Jaza Taarifa za Mwanafunzi au Kikundi",
+                step3_desc: "Kwa Individual, weka Jina Kamili na Namba ya Usajili (mfano: BTCCIT-03-0542-2025). Kwa Group, weka namba ya kikundi, majina ya wanakikundi wote, na chagua kama unahitaji safu ya Signature.",
+                step4_tag: "HATUA YA 4",
+                step4_title: "Weka Taarifa za Somo & Mhadhiri",
+                step4_desc: "Jaza Kozi (Programme), Jina la Somo (Module Name), Kodi ya Somo (mfano: ITT 04101), Cheo na Jina la Mhadhiri (Facilitator), Muhula (Semester), na Mwaka wa Masomo.",
+                step5_tag: "HATUA YA 5",
+                step5_title: "Andika Swali (Si Lazima)",
+                step5_desc: "Ikiwa mhadhiri ametoa swali la kazi, liandike kwenye kisanduku cha Question. Litajipanga vizuri chini ya karatasi yako. Kama hakuna swali, pacha wazi.",
+                step6_tag: "HATUA YA 6",
+                step6_title: "Kagua & Pakua PDF",
+                step6_desc: "Bonyeza Submit & Generate Cover Page. Kagua karatasi yako ya A4 kwenye skrini, kisha bonyeza Download PDF kuhifadhi faili tayari kwa kuprinti au kuunganisha na kazi yako.",
+                tips_title: "Vidokezo Muhimu kwa Usahihi Zaidi:",
+                tip1: "Hakikisha Namba ya Usajili (Registration Number) imeandikwa kwa usahihi na herufi kubwa bila kukosea tarakimu.",
+                tip2: "Kwa kazi za kikundi (Group Work), hakikisha kila mwanakikundi aliyechangia ameorodheshwa kabla ya kupakua PDF.",
+                tip3: "Mfumo unahifadhi taarifa zako za Individual kwenye simu/kompyuta yako ili ukirudi tena zijazwe moja kwa moja (Auto-fill).",
+                sec2_title: "Umuhimu wa COVERPAGE GENERATOR IAA",
+                ben1_title: "Unaokoa Muda",
+                ben1_desc: "Badala ya kupoteza dakika nyingi kupanga mistari, mipaka (borders), na nembo kwenye MS Word, unapata Cover Page kamili ndani ya sekunde 30.",
+                ben2_title: "Mpangilio Rasmi wa Chuo (A4)",
+                ben2_desc: "Unatumia fonti rasmi ya kitaaluma (Times New Roman), nembo sahihi ya IAA, na vipimo halisi vya karatasi ya A4 vilivyopangwa kwa usawa.",
+                ben3_title: "Jedwali Safi la Kikundi",
+                ben3_desc: "Unajenga jedwali la wanakikundi lenye namba za mfululizo (S/N), majina, namba za usajili, na sehemu ya kusaini (Signature) bila kuharibu mpangilio wa ukurasa.",
+                ben4_title: "Inafanya Kazi Kwenye Simu & PC",
+                ben4_desc: "Hata kama huna kompyuta karibu, unaweza kutumia simu yako ya mkononi kutengeneza PDF na kwenda kuprinti moja kwa moja stationery.",
+                cta_title: "Uko Tayari Kutengeneza Cover Page Yako?",
+                cta_desc: "Rudi kwenye fomu sasa na uandae kazi yako kwa haraka na ubora wa hali ya juu.",
+                cta_btn: "ANZA SASA",
+                created_label: "IMETENGENEZWA NA:"
+            },
+            en: {
+                nav_back: "← Back to Generator",
+                hero_pill: "INSTITUTE OF ACCOUNTANCY ARUSHA • OFFICIAL GUIDE",
+                hero_title: "How to Use & Why It Matters",
+                hero_sub: "Learn the simple steps to create clean, standardized Individual and Group Assignment cover pages accepted across all Institute of Accountancy Arusha (IAA) campuses.",
+                sec1_title: "How to Use the System Accurately",
+                step1_tag: "STEP 1",
+                step1_title: "Choose Assignment Type (Individual / Group)",
+                step1_desc: "At the top of the form, select Individual Work for personal assignments, or Group Work for team assignments with multiple participants.",
+                step2_tag: "STEP 2",
+                step2_title: "Select Your IAA Campus",
+                step2_desc: "Pick your campus (Babati, Arusha Main, Dar es Salaam, Dodoma, or Songea) so the document header displays the exact campus name.",
+                step3_tag: "STEP 3",
+                step3_title: "Enter Student or Group Details",
+                step3_desc: "For Individual, enter your Full Name and Registration Number (e.g., BTCCIT-03-0542-2025). For Group, enter your group number, all group members, and choose whether to include a Signature column.",
+                step4_tag: "STEP 4",
+                step4_title: "Fill Course & Facilitator Information",
+                step4_desc: "Provide your Programme, Module Name, Module Code (e.g., ITT 04101), Facilitator's Title & Name, Semester, and Academic Year.",
+                step5_tag: "STEP 5",
+                step5_title: "Add Assignment Question (Optional)",
+                step5_desc: "If your lecturer provided a specific assignment question, type it in the Question box. It will neatly appear at the bottom of your cover page. Leave it blank if not needed.",
+                step6_tag: "STEP 6",
+                step6_title: "Preview & Download PDF",
+                step6_desc: "Click Submit & Generate Cover Page. Inspect your A4 layout preview on screen, then click Download PDF to save a print-ready file.",
+                tips_title: "Pro Tips for Best Results:",
+                tip1: "Double-check that your Registration Number is typed accurately with no missing digits or hyphens.",
+                tip2: "For Group Work, verify that every contributing member is listed in the table before downloading the PDF.",
+                tip3: "The system securely saves your Individual details locally on your browser so they auto-fill the next time you visit.",
+                sec2_title: "Importance of COVERPAGE GENERATOR IAA",
+                ben1_title: "Saves Valuable Time",
+                ben1_desc: "Instead of spending 15–20 minutes aligning borders, logos, and tables in MS Word, generate a complete cover page in under 30 seconds.",
+                ben2_title: "Official Academic A4 Standard",
+                ben2_desc: "Uses the standard academic Times New Roman typeface, official IAA crest, double-line borders, and exact A4 dimensions.",
+                ben3_title: "Clean Group Participant Table",
+                ben3_desc: "Automatically builds a structured table with S/N, Full Name, Registration Number, and optional Signature column without breaking page margins.",
+                ben4_title: "Works on Mobile & Desktop",
+                ben4_desc: "Even without a laptop nearby, you can generate your PDF directly from your smartphone and send it straight to printing.",
+                cta_title: "Ready to Create Your Cover Page?",
+                cta_desc: "Head back to the form now and prepare your assignment cover in seconds.",
+                cta_btn: "START CREATING",
+                created_label: "CREATED BY:"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'sw' ? 'en' : 'sw';
+            document.documentElement.lang = currentLang;
+            const dict = dictionary[currentLang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.getElementById('langBtnText').textContent = currentLang === 'sw' ? 'ENGLISH' : 'KISWAHILI';
+        }
+    </script>
+</body>
+
+</html>

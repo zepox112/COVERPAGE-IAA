@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVERPAGE GENERATOR IAA (Individual & Group)</title>
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Maktaba ya PDF & SweetAlert2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 15px;
+            background-color: #f4f7fb;
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+           WELCOME / HOME PAGE (INSPIRED BY YOUR MOCKUP + BLUE BG)
+           ========================================================= */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(155deg, rgba(11, 59, 96, 0.85) 0%, rgba(16, 78, 128, 0.78) 55%, rgba(9, 44, 74, 0.88) 100%),
+                url('bg.jpg'),
+                url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        /* Wave & Circle Lines kama kwenye picha ya mfano */
+        .wave-bg-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 46%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.24;
+        }
+
+        /* TOP NAVIGATION BAR (Kama picha ya mfano) */
+        .hero-navbar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .brand-logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-title-text {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #ffffff;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .brand-title-text span {
+            color: #ff4d58;
+        }
+
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        /* Language Switcher Button */
+        .lang-toggle-btn {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            color: #ffffff;
+            padding: 6px 13px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .lang-toggle-btn:hover {
+            background: #ffffff;
+            color: #0b3b60;
+        }
+
+        /* Hamburger Icon (Kama picha ya mfano) */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger-btn span {
+            width: 26px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        /* Mobile Dropdown Menu */
+        .mobile-nav-drawer {
+            display: none;
+            position: relative;
+            z-index: 3;
+            background: rgba(8, 41, 68, 0.96);
+            margin: 0 20px;
+            border-radius: 14px;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .mobile-nav-drawer.open {
+            display: flex;
+        }
+
+        .mobile-nav-drawer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 0;
+        }
+
+        /* CENTER HERO CONTENT (Kama "Welcome / To Our Company / LEARN MORE") */
+        .hero-center-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: auto;
+            padding: 25px 22px;
+            text-align: center;
+        }
+
+        .hero-welcome-heading {
+            font-size: 3.3rem;
+            font-weight: 800;
+            margin: 0;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-iaa-subtitle {
+            font-size: 1.48rem;
+            font-weight: 700;
+            margin: 10px 0 18px 0;
+            color: #e6f1fc;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-description {
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 580px;
+            margin: 0 auto 30px auto;
+            font-weight: 400;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: #ffffff;
+            color: #0b3b60;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s, background 0.2s, color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-primary:hover {
+            background: #d9232e;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        /* Footer ya Hero */
+        .hero-footer-bar {
+            position: relative;
+            z-index: 2;
+            padding: 16px 20px 22px 20px;
+            text-align: center;
+        }
+
+        .welcome-creator {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .welcome-creator span {
+            color: #ff6b74;
+        }
+
+        /* =========================================================
+           MAIN FORM CONTAINER
+           ========================================================= */
+        .main-container {
+            width: 100%;
+            max-width: 550px;
+            background: #ffffff;
+            padding: 26px 25px 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(11, 59, 96, 0.08);
+            border-top: 4px solid #0b3b60;
+        }
+
+        .form-top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .btn-back-home {
+            background: #eef4fb;
+            color: #0b3b60;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-form-lang {
+            background: #0b3b60;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .banner {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .banner img {
+            max-width: 240px;
+            height: auto;
+        }
+
+        /* TABS ZA KUCHAGUA INDIVIDUAL AU GROUP */
+        .type-switcher {
+            display: flex;
+            background: #eef4fb;
+            padding: 5px;
+            border-radius: 12px;
+            margin: 15px 0 22px 0;
+            gap: 5px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: transparent;
+            color: #0b3b60;
+            transition: all 0.2s;
+        }
+
+        .type-btn.active {
+            background: #0b3b60;
+            color: #ffffff;
+            box-shadow: 0 3px 8px rgba(11, 59, 96, 0.25);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label,
+        .labelName {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0b3b60;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1.5px solid #d5e0ec;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0b3b60;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(11, 59, 96, 0.12);
+        }
+
+        /* SEHEMU YA GROUP MEMBERS */
+        .group-section {
+            display: none;
+            background: #f7faff;
+            border: 1px solid #dce7f5;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .member-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .member-row .m-name {
+            flex: 1.3;
+        }
+
+        .member-row .m-reg {
+            flex: 1;
+        }
+
+        .btn-remove-member {
+            background: #d9232e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            width: 36px;
+            height: 42px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-add-member {
+            background: #0b3b60;
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #c4d4e6;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #0b3b60;
+        }
+
+        .checkbox-wrapper label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: #222;
+        }
+
+        /* MODULE CODE & FACILITATOR BOXES */
+        .ModuleBox {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ModuleBox .box1 {
+            width: 40%;
+        }
+
+        .ModuleBox .box2 {
+            width: 60%;
+        }
+
+        .FacilitatorBox {
+            display: flex;
+            gap: 8px;
+        }
+
+        .FacilitatorBox .box-0 {
+            width: 28%;
+        }
+
+        .FacilitatorBox .box-2 {
+            width: 36%;
+        }
+
+        .FacilitatorBox .box-1 {
+            width: 36%;
+        }
+
+        .cp-question-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .button-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0b3b60, #145385);
+            color: #fff;
+            border: none;
+            border-bottom: 3px solid #d9232e;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 6px 16px rgba(11, 59, 96, 0.25);
+            transition: transform 0.15s;
+        }
+
+        .button-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: #667;
+        }
+
+        .footer .creator-tag {
+            margin-top: 5px;
+            font-weight: 700;
+            color: #0b3b60;
+            letter-spacing: 0.5px;
+        }
+
+        .footer .creator-tag span {
+            color: #d9232e;
+        }
+
+        /* LOADER OVERLAY */
+        .cp-submit-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 30, 48, 0.96);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        @keyframes planeFly {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(-3deg);
+            }
+        }
+
+        .plane-icon {
+            animation: planeFly 0.8s ease-in-out infinite;
+        }
+
+        .loader-text {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        /* MODAL YA PDF */
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10001;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-pdf {
+            background: #0b3b60;
+            color: #fff;
+        }
+
+        .btn-close {
+            background: #d9232e;
+            color: #fff;
+        }
+
+        /* KARATASI HALISI YA A4 */
+        #a4-wrapper {
+            background: #fff;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        }
+
+        #a4-page {
+            width: 210mm;
+            height: 297mm;
+            background: #ffffff;
+            padding: 11mm;
+            font-family: "Times New Roman", Times, serif !important;
+            color: #000000;
+        }
+
+        #a4-page * {
+            font-family: "Times New Roman", Times, serif !important;
+        }
+
+        .outer-border {
+            width: 100%;
+            height: 100%;
+            border: 2.5px solid #000000;
+            padding: 3px;
+        }
+
+        .inner-border {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #000000;
+            padding: 14mm 15mm 10mm 15mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header-section {
+            text-align: center;
+        }
+
+        .header-section img {
+            max-height: 88px;
+            max-width: 320px;
+            object-fit: contain;
+            margin-bottom: 6px;
+        }
+
+        .institute-title {
+            font-size: 15.5pt;
+            font-weight: bold;
+            margin: 3px 0;
+            text-transform: uppercase;
+        }
+
+        .campus-title {
+            font-size: 13pt;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .assignment-type {
+            text-align: center;
+            font-size: 13.5pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 22px 0 18px 0;
+            text-transform: uppercase;
+        }
+
+        /* JEDWALI LA TAARIFA ZA KOZI */
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5pt;
+        }
+
+        .details-table td {
+            padding: 7px 4px;
+            vertical-align: top;
+        }
+
+        /* MPANGILIO WA INDIVIDUAL PEKEE ILI ZIKAE KATIKATI */
+        #a4-page.is-individual .page-body-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        #a4-page.is-individual .individual-center-box {
+            margin-top: auto;
+            margin-bottom: auto;
+            padding-bottom: 20px;
+        }
+
+        #a4-page.is-individual .assignment-type {
+            font-size: 14pt;
+            margin: 0 0 38px 0;
+        }
+
+        #a4-page.is-individual .details-table {
+            font-size: 13pt;
+            margin-left: 12px;
+        }
+
+        #a4-page.is-individual .details-table td {
+            padding: 13px 4px;
+        }
+
+        .col-label {
+            width: 35%;
+            text-transform: uppercase;
+        }
+
+        .col-colon {
+            width: 4%;
+            text-align: center;
+        }
+
+        .col-value {
+            width: 61%;
+            text-transform: uppercase;
+        }
+
+        /* JEDWALI LA WANAKIKUNDI (GROUP MEMBERS TABLE) */
+        .members-table-wrapper {
+            margin-top: 16px;
+            margin-bottom: auto;
+        }
+
+        .members-table-title {
+            font-size: 12pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5pt;
+        }
+
+        .members-table th,
+        .members-table td {
+            border: 1px solid #000000;
+            padding: 6px 8px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .members-table th {
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+
+        .members-table td.sn-col,
+        .members-table th.sn-col {
+            width: 8%;
+            text-align: center;
+        }
+
+        .members-table td.sign-col,
+        .members-table th.sign-col {
+            width: 24%;
+        }
+
+        .footer-question {
+            font-size: 10.5pt;
+            text-align: left;
+            margin-top: 15px;
+            word-wrap: break-word;
+        }
+
+        /* =========================================================
+           MOBILE RESPONSIVE STYLES (KWENYE SIMU)
+           ========================================================= */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            .hero-navbar {
+                padding: 18px 16px;
+            }
+
+            .brand-logo-img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand-title-text {
+                font-size: 0.85rem;
+            }
+
+            .hero-welcome-heading {
+                font-size: 2.35rem;
+            }
+
+            .hero-iaa-subtitle {
+                font-size: 1.15rem;
+            }
+
+            .hero-description {
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 10px;
+            }
+
+            .main-container {
+                padding: 20px 15px;
+                border-radius: 14px;
+            }
+
+            .banner img {
+                max-width: 190px;
+            }
+
+            .FacilitatorBox {
+                flex-wrap: wrap;
+            }
+
+            .FacilitatorBox .box-0 {
+                width: 100%;
+            }
+
+            .FacilitatorBox .box-2,
+            .FacilitatorBox .box-1 {
+                width: calc(50% - 4px);
+            }
+
+            .member-row {
+                flex-wrap: wrap;
+                background: #ffffff;
+                padding: 8px;
+                border-radius: 8px;
+                border: 1px solid #e1e8f0;
+            }
+
+            .member-row .m-name {
+                width: 100%;
+                flex: none;
+            }
+
+            .member-row .m-reg {
+                flex: 1;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         WELCOME / HOME PAGE (ONLY ON WEBSITE, NOT IN PDF COVERPAGE)
+         ========================================================= -->
+    <div class="welcome-overlay" id="welcomePage">
+        <!-- SVG Wave & Concentric Circle Decoration -->
+        <svg class="wave-bg-svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+            <circle cx="240" cy="360" r="210" fill="none" stroke="#ffffff" stroke-width="1.3" />
+            <circle cx="240" cy="360" r="165" fill="none" stroke="#ffffff" stroke-width="1.2" />
+            <circle cx="240" cy="360" r="120" fill="none" stroke="#ffffff" stroke-width="1.1" />
+            <circle cx="1180" cy="340" r="230" fill="none" stroke="#ffffff" stroke-width="1.3" />
+            <circle cx="1180" cy="340" r="180" fill="none" stroke="#ffffff" stroke-width="1.2" />
+            <circle cx="1180" cy="340" r="130" fill="none" stroke="#ffffff" stroke-width="1.1" />
+            <path d="M0,180 C320,80 540,360 880,240 C1140,150 1300,260 1440,210" fill="none" stroke="#ffffff"
+                stroke-width="1.4" />
+            <path d="M0,205 C330,105 550,375 890,255 C1150,165 1310,275 1440,225" fill="none" stroke="#ffffff"
+                stroke-width="1.2" />
+            <path d="M0,230 C340,130 560,390 900,270 C1160,180 1320,290 1440,240" fill="none" stroke="#ffffff"
+                stroke-width="1.1" />
+            <path d="M0,255 C350,155 570,405 910,285 C1170,195 1330,305 1440,255" fill="none" stroke="#ffffff"
+                stroke-width="1.0" />
+            <path d="M0,280 C360,180 580,415 920,300 C1180,210 1340,320 1440,270" fill="none" stroke="#ffffff"
+                stroke-width="0.9" />
+        </svg>
+
+        <!-- TOP NAVBAR -->
+        <header class="hero-navbar">
+            <div class="brand-box">
+                <img class="brand-logo-img" src="logo.jpg" alt="Logo"
+                    onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+                <div class="brand-title-text">COVERPAGE GENERATOR IAA<span></span></div>
+            </div>
+
+            <div class="nav-right-group">
+                <ul class="nav-links">
+                    <li><a onclick="enterGenerator('individual')" data-i18n="nav_individual">INDIVIDUAL</a></li>
+                    <li><a onclick="enterGenerator('group')" data-i18n="nav_group">GROUP WORK</a></li>
+                    <li><a href="guide.html" data-i18n="nav_guide">HOW IT WORKS</a></li>
+                </ul>
+
+                <button type="button" class="lang-toggle-btn" id="heroLangBtn" onclick="toggleLanguage()">
+                    🌐 <span id="heroLangLabel">KISWAHILI</span>
+                </button>
+
+                <button type="button" class="hamburger-btn" aria-label="Menu" onclick="toggleMobileNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a onclick="enterGenerator('individual')" data-i18n="nav_individual">INDIVIDUAL</a>
+            <a onclick="enterGenerator('group')" data-i18n="nav_group">GROUP WORK</a>
+            <a href="guide.html" data-i18n="nav_guide">HOW IT WORKS</a>
+        </div>
+
+        <!-- CENTER HERO CONTENT -->
+        <main class="hero-center-content">
+            <h1 class="hero-welcome-heading" data-i18n="hero_welcome">Welcome</h1>
+            <h2 class="hero-iaa-subtitle">INSTITUTE OF ACCOUNTANCY ARUSHA</h2>
+            <p class="hero-description" data-i18n="hero_desc">
+                Create clean, official Individual and Group Assignment cover pages for all IAA campuses in seconds.
+                Fill in your course details, preview your A4 sheet, and download an instant ready-to-print PDF.
+            </p>
+
+            <div class="hero-cta-group">
+                <button type="button" class="btn-hero-primary" onclick="enterGenerator()">
+                    <span data-i18n="hero_btn_start">START CREATING</span>
+                    <span>&#8594;</span>
+                </button>
+                <button type="button" class="btn-hero-secondary" onclick="window.location.href='guide.html'"
+                    data-i18n="hero_btn_guide">
+                    Read Guide
+                </button>
+            </div>
+        </main>
+
+        <!-- HERO FOOTER -->
+        <footer class="hero-footer-bar">
+            <div class="welcome-creator">
+                CREATED BY <span>ZEPOX KENNY</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         MAIN GENERATOR FORM
+         ========================================================= -->
+    <div class="main-container">
+        <div class="form-top-controls">
+            <button type="button" class="btn-back-home" onclick="backToHome()" data-i18n="btn_home">&#8592;
+                Home</button>
+            <button type="button" class="btn-form-lang" onclick="toggleLanguage()">
+                🌐 <span id="formLangLabel">Badili kwenda Kiswahili</span>
+            </button>
+        </div>
+
+        <div class="banner">
+            <img src="iaa-logo.png" alt="IAA Logo"
+                onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+        </div>
+
+        <!-- KITUFE CHA KUBADILI INDIVIDUAL / GROUP -->
+        <div class="type-switcher">
+            <button type="button" class="type-btn active" id="btn-individual" onclick="setAssignmentMode('individual')"
+                data-i18n="tab_individual">Individual Work</button>
+            <button type="button" class="type-btn" id="btn-group" onclick="setAssignmentMode('group')"
+                data-i18n="tab_group">Group Work</button>
+        </div>
+
+        <form id="myForm">
+            <div class="form-group">
+                <label for="Campus" data-i18n="lbl_campus">Campus:</label>
+                <select id="Campus" required>
+                    <option value="BABATI CAMPUS" selected>Babati Campus</option>
+                    <option value="ARUSHA CAMPUS">Arusha Campus (Main)</option>
+                    <option value="DAR ES SALAAM CAMPUS">Dar es Salaam Campus</option>
+                    <option value="DODOMA CAMPUS">Dodoma Campus</option>
+                    <option value="SONGEA CAMPUS">Songea Campus</option>
+                </select>
+            </div>
+
+            <!-- SEHEMU YA INDIVIDUAL WORK -->
+            <div id="individual-fields">
+                <div class="form-group">
+                    <label for="Name" data-i18n="lbl_name">Name:</label>
+                    <input type="text" id="Name" placeholder="Enter Full Name" data-i18n-ph="ph_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="RegistrationNumber" data-i18n="lbl_reg">Registration Number:</label>
+                    <input type="text" id="RegistrationNumber" placeholder="Enter Reg Number (e.g. BTCCIT-03-0542-2025)"
+                        data-i18n-ph="ph_reg" required>
+                </div>
+            </div>
+
+            <!-- SEHEMU YA GROUP WORK -->
+            <div class="group-section" id="group-fields">
+                <div class="form-group">
+                    <label for="GroupNumber" data-i18n="lbl_group_no">Group Number / Name:</label>
+                    <input type="text" id="GroupNumber" placeholder="e.g. GROUP 04" data-i18n-ph="ph_group_no">
+                </div>
+
+                <label data-i18n="lbl_group_members">Group Members (Name & Registration No):</label>
+                <div id="members-container">
+                    <!-- Mistari ya members itaongezeka hapa -->
+                </div>
+
+                <button type="button" class="btn-add-member" onclick="addMemberRow()" data-i18n="btn_add_member">+ Add
+                    Member</button>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="includeSignature" checked>
+                    <label for="includeSignature" data-i18n="lbl_include_sign">Include Signature column in table (Sehemu
+                        ya Saini)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="Programme" data-i18n="lbl_programme">Programme:</label>
+                <input type="text" id="Programme" placeholder="Enter Programme (e.g. BTCCIT)"
+                    data-i18n-ph="ph_programme" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ModuleName" data-i18n="lbl_module_name">Module Name:</label>
+                <input type="text" id="ModuleName" placeholder="Enter Module Name" data-i18n-ph="ph_module_name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <span class="labelName" data-i18n="lbl_module_code">Module Code:</span>
+                <div class="ModuleBox">
+                    <div class="box1">
+                        <input type="text" id="ModuleCodeAlpha" placeholder="ITT" required>
+                    </div>
+                    <div class="box2">
+                        <input type="number" id="ModuleCodeNumb" placeholder="04101" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <span class="labelName" data-i18n="lbl_facilitator">Facilitator:</span>
+                <div class="FacilitatorBox">
+                    <div class="box-0">
+                        <select id="FacilitatorTitle" required>
+                            <option value="" disabled selected data-i18n="opt_title">Title</option>
+                            <option value="Prof.">Prof</option>
+                            <option value="Dr.">Dr</option>
+                            <option value="Eng.">Eng</option>
+                            <option value="Mr.">Mr</option>
+                            <option value="Mrs.">Mrs</option>
+                            <option value="Ms.">Ms</option>
+                        </select>
+                    </div>
+                    <div class="box-2">
+                        <input type="text" id="FacilitatorName" placeholder="First Name" data-i18n-ph="ph_fname"
+                            required>
+                    </div>
+                    <div class="box-1">
+                        <input type="text" id="FacilitatorSur" placeholder="Last Name" data-i18n-ph="ph_lname">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <span class="labelName" data-i18n="lbl_semester">Semester:</span>
+                <select id="semester" required>
+                    <option value="" disabled selected data-i18n="opt_semester">Pick Semester</option>
+                    <option value="ONE" data-i18n="opt_sem1">Semester One</option>
+                    <option value="TWO" data-i18n="opt_sem2">Semester Two</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="AcademicYear" data-i18n="lbl_academic_year">Academic Year:</label>
+                <input type="text" id="AcademicYear" value="2026 / 2027" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Question"><span data-i18n="lbl_question">Question</span> <span
+                        style="color:#888; font-weight:400;" data-i18n="lbl_optional">(Optional)</span>:</label>
+                <textarea id="Question" maxlength="450" rows="3"
+                    placeholder="e.g. Discuss the importance of computer networks in modern organizations."
+                    data-i18n-ph="ph_question" oninput="updateCharCount()"></textarea>
+                <div class="cp-question-meta">
+                    <span data-i18n="hint_question">Printed small at the bottom of your cover.</span>
+                    <span id="QuestionCount">0 / 450</span>
+                </div>
+            </div>
+
+            <button type="submit" class="button-submit" data-i18n="btn_submit">Submit & Generate Cover Page</button>
+        </form>
+
+        <div class="footer">
+            &copy; <span id="yr"></span> COVERPAGE GENERATOR IAA
+            <div class="creator-tag">CREATED BY <span>ZEPOX KENNY</span></div>
+        </div>
+    </div>
+
+    <!-- LOADER OVERLAY -->
+    <div class="cp-submit-overlay" id="loader">
+        <div class="plane-icon">
+            <svg viewBox="0 -0.5 21 21" fill="none" width="85" height="85">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M2.61258 9L0.05132 1.31623C-0.22718 0.48074 0.63218 -0.28074 1.42809 0.09626L20.4281 9.0963C21.1906 9.4575 21.1906 10.5425 20.4281 10.9037L1.42809 19.9037C0.63218 20.2807 -0.22718 19.5193 0.05132 18.6838L2.61258 11H8.9873C9.5396 11 9.9873 10.5523 9.9873 10C9.9873 9.4477 9.5396 9 8.9873 9H2.61258z"
+                    fill="#d9232e" />
+            </svg>
+        </div>
+        <div class="loader-text" id="loaderText">Preparing cover page...</div>
+    </div>
+
+    <!-- PREVIEW & DOWNLOAD MODAL -->
+    <div class="preview-modal" id="previewModal">
+        <div class="modal-actions">
+            <button class="btn-action btn-pdf" onclick="downloadPDF()" data-i18n="btn_download_pdf">Download
+                PDF</button>
+            <button class="btn-action btn-close" onclick="closePreview()" data-i18n="btn_edit_details">Edit
+                Details</button>
+        </div>
+
+        <div id="a4-wrapper">
+            <div id="a4-page">
+                <div class="outer-border">
+                    <div class="inner-border">
+                        <div class="page-body-content">
+                            <div class="header-section">
+                                <img id="pdf-logo" src="iaa-logo.png" alt="IAA Logo"
+                                    onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+                                <div class="institute-title">INSTITUTE OF ACCOUNTANCY ARUSHA</div>
+                                <div class="campus-title" id="out-campus">(BABATI CAMPUS)</div>
+                            </div>
+
+                            <div class="individual-center-box">
+                                <div class="assignment-type" id="out-title">INDIVIDUAL ASSIGNMENT</div>
+
+                                <table class="details-table" id="main-details-table">
+                                    <!-- Taarifa zitajazwa hapa kulingana na Individual au Group -->
+                                </table>
+                            </div>
+
+                            <!-- JEDWALI LA GROUP MEMBERS LITAONEKANA HAPA KAMA NI GROUP WORK -->
+                            <div class="members-table-wrapper" id="out-members-section" style="display: none;">
+                                <div class="members-table-title">GROUP PARTICIPANTS:</div>
+                                <table class="members-table" id="out-members-table">
+                                    <!-- Safu za jedwali zitajengwa na JavaScript -->
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="footer-question" id="question-container">
+                            <strong>Question:</strong> <span id="out-question"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+        let currentMode = 'individual';
+        let currentLang = 'en';
+
+        // KAMUSI YA ENGLISH & KISWAHILI KWA MAELEZO YOTE YA WEBSITE
+        const translations = {
+            en: {
+                nav_individual: "INDIVIDUAL",
+                nav_group: "GROUP WORK",
+                nav_guide: "HOW IT WORKS",
+                hero_welcome: "Welcome",
+                hero_desc: "Create clean, official Individual and Group Assignment cover pages for all IAA campuses in seconds. Fill in your course details, preview your A4 sheet, and download an instant ready-to-print PDF.",
+                hero_btn_start: "START CREATING",
+                hero_btn_guide: "Read Guide",
+                btn_home: "← Home",
+                tab_individual: "Individual Work",
+                tab_group: "Group Work",
+                lbl_campus: "Campus:",
+                lbl_name: "Name:",
+                ph_name: "Enter Full Name",
+                lbl_reg: "Registration Number:",
+                ph_reg: "Enter Reg Number (e.g. BTCCIT-03-0542-2025)",
+                lbl_group_no: "Group Number / Name:",
+                ph_group_no: "e.g. GROUP 04",
+                lbl_group_members: "Group Members (Name & Registration No):",
+                btn_add_member: "+ Add Member",
+                lbl_include_sign: "Include Signature column in table",
+                lbl_programme: "Programme:",
+                ph_programme: "Enter Programme (e.g. BTCCIT)",
+                lbl_module_name: "Module Name:",
+                ph_module_name: "Enter Module Name",
+                lbl_module_code: "Module Code:",
+                lbl_facilitator: "Facilitator:",
+                opt_title: "Title",
+                ph_fname: "First Name",
+                ph_lname: "Last Name",
+                lbl_semester: "Semester:",
+                opt_semester: "Pick Semester",
+                opt_sem1: "Semester One",
+                opt_sem2: "Semester Two",
+                lbl_academic_year: "Academic Year:",
+                lbl_question: "Question",
+                lbl_optional: "(Optional)",
+                ph_question: "e.g. Discuss the importance of computer networks in modern organizations.",
+                hint_question: "Printed small at the bottom of your cover.",
+                btn_submit: "Submit & Generate Cover Page",
+                btn_download_pdf: "Download PDF",
+                btn_edit_details: "Edit Details",
+                ph_m_name: "Member Full Name",
+                ph_m_reg: "Reg Number",
+                guide_title: "How to Create Your Cover Page",
+                guide_html: `<div style="text-align:left; font-size:0.9rem; line-height:1.6;">
+                    <p><strong>1. Choose Assignment Type:</strong> Select <em>Individual Work</em> or <em>Group Work</em>.</p>
+                    <p><strong>2. Select Your Campus:</strong> Choose Babati, Arusha, Dar es Salaam, Dodoma, or Songea.</p>
+                    <p><strong>3. Fill Course Details:</strong> Enter your Name, Reg Number (or Group Members), Programme, Module Name & Code, and Facilitator.</p>
+                    <p><strong>4. Preview & Download:</strong> Click Submit to preview your official A4 Cover Page and download it as a PDF.</p>
+                </div>`
+            },
+            sw: {
+                nav_individual: "KAZI BINAFSI",
+                nav_group: "KAZI YA KIKUNDI",
+                nav_guide: "MAELEKEZO",
+                hero_welcome: "Karibu",
+                hero_desc: "Tengeneza Cover Page safi na rasmi za kazi binafsi (Individual) na za kikundi (Group Assignment) kwa kampasi zote za IAA ndani ya sekunde chache. Jaza taarifa zako, kagua karatasi ya A4, kisha pakua PDF moja kwa moja.",
+                hero_btn_start: "ANZA KUTENGENEZA",
+                hero_btn_guide: "Soma Maelekezo",
+                btn_home: "← Mwanzo",
+                tab_individual: "Kazi Binafsi (Individual)",
+                tab_group: "Kazi ya Kikundi (Group)",
+                lbl_campus: "Kampasi (Campus):",
+                lbl_name: "Jina Kamili:",
+                ph_name: "Andika Jina Lako Kamili",
+                lbl_reg: "Namba ya Usajili (Reg No):",
+                ph_reg: "Mfano: BTCCIT-03-0542-2025",
+                lbl_group_no: "Namba / Jina la Kikundi:",
+                ph_group_no: "Mfano: GROUP 04",
+                lbl_group_members: "Wanakikundi (Jina Kamili & Namba ya Usajili):",
+                btn_add_member: "+ Ongeza Mwanakikundi",
+                lbl_include_sign: "Weka safu ya Saini (Signature) kwenye jedwali",
+                lbl_programme: "Kozi (Programme):",
+                ph_programme: "Andika Kozi (mfano: BTCCIT)",
+                lbl_module_name: "Jina la Somo (Module Name):",
+                ph_module_name: "Andika Jina la Somo",
+                lbl_module_code: "Kodi ya Somo (Module Code):",
+                lbl_facilitator: "Mhadhiri / Mwalimu (Facilitator):",
+                opt_title: "Cheo",
+                ph_fname: "Jina la Kwanza",
+                ph_lname: "Jina la Mwisho",
+                lbl_semester: "Muhula (Semester):",
+                opt_semester: "Chagua Muhula",
+                opt_sem1: "Muhula wa Kwanza (One)",
+                opt_sem2: "Muhula wa Pili (Two)",
+                lbl_academic_year: "Mwaka wa Masomo (Academic Year):",
+                lbl_question: "Swali (Question)",
+                lbl_optional: "(Si Lazima)",
+                ph_question: "Mfano: Elezea umuhimu wa mitandao ya kompyuta katika mashirika ya kisasa.",
+                hint_question: "Litachapishwa kwa maandishi madogo chini ya karatasi.",
+                btn_submit: "Tengeneza Cover Page",
+                btn_download_pdf: "Pakua PDF",
+                btn_edit_details: "Hariri Taarifa",
+                ph_m_name: "Jina Kamili la Mwanakikundi",
+                ph_m_reg: "Namba ya Usajili",
+                guide_title: "Jinsi ya Kutengeneza Cover Page",
+                guide_html: `<div style="text-align:left; font-size:0.9rem; line-height:1.6;">
+                    <p><strong>1. Chagua Aina ya Kazi:</strong> Chagua <em>Kazi Binafsi (Individual)</em> au <em>Kazi ya Kikundi (Group)</em>.</p>
+                    <p><strong>2. Chagua Kampasi:</strong> Chagua Babati, Arusha, Dar es Salaam, Dodoma, au Songea.</p>
+                    <p><strong>3. Jaza Taarifa za Somo:</strong> Weka Jina, Namba ya Usajili (au majina ya wanakikundi), Kozi, Jina & Kodi ya Somo, na Mwalimu.</p>
+                    <p><strong>4. Kagua & Pakua PDF:</strong> Bonyeza kitufe cha kutengeneza, kagua muonekano wa karatasi ya A4 kisha pakua PDF.</p>
+                </div>`
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'sw' : 'en';
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const dict = translations[currentLang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+
+            document.querySelectorAll('.m-name').forEach(el => el.placeholder = dict.ph_m_name);
+            document.querySelectorAll('.m-reg').forEach(el => el.placeholder = dict.ph_m_reg);
+
+            document.getElementById('heroLangLabel').textContent = currentLang === 'en' ? 'KISWAHILI' : 'ENGLISH';
+            document.getElementById('formLangLabel').textContent = currentLang === 'en' ? 'Badili kwenda Kiswahili' : 'Switch to English';
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobileNavDrawer').classList.toggle('open');
+        }
+
+        function showGuideModal() {
+            const dict = translations[currentLang];
+            Swal.fire({
+                title: dict.guide_title,
+                html: dict.guide_html,
+                icon: 'info',
+                confirmButtonColor: '#0b3b60',
+                confirmButtonText: currentLang === 'en' ? 'Got It!' : 'Nimeelewa!'
+            });
+        }
+
+        // FUNGUA FOMU KUTOKA WELCOME PAGE NA KUANGALIA AUTO-FILL
+        function enterGenerator(mode = null) {
+            if (mode) {
+                setAssignmentMode(mode);
+            }
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.remove('open');
+
+            const welcome = document.getElementById('welcomePage');
+            welcome.classList.add('hidden');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                checkSavedAutoFill();
+            }, 400);
+        }
+
+        function backToHome() {
+            const welcome = document.getElementById('welcomePage');
+            welcome.style.display = 'flex';
+            setTimeout(() => {
+                welcome.classList.remove('hidden');
+            }, 20);
+        }
+
+        // Ongeza mistari 3 ya kwanza ya wanakikundi ikifunguka
+        window.addEventListener('DOMContentLoaded', () => {
+            addMemberRow();
+            addMemberRow();
+            addMemberRow();
+        });
+
+        // 1. KUBADILISHA KATI YA INDIVIDUAL NA GROUP
+        function setAssignmentMode(mode) {
+            currentMode = mode;
+            const btnInd = document.getElementById('btn-individual');
+            const btnGrp = document.getElementById('btn-group');
+            const indFields = document.getElementById('individual-fields');
+            const grpFields = document.getElementById('group-fields');
+
+            const nameInput = document.getElementById('Name');
+            const regInput = document.getElementById('RegistrationNumber');
+            const grpInput = document.getElementById('GroupNumber');
+
+            if (mode === 'individual') {
+                btnInd.classList.add('active');
+                btnGrp.classList.remove('active');
+                indFields.style.display = 'block';
+                grpFields.style.display = 'none';
+
+                nameInput.required = true;
+                regInput.required = true;
+                grpInput.required = false;
+            } else {
+                btnGrp.classList.add('active');
+                btnInd.classList.remove('active');
+                indFields.style.display = 'none';
+                grpFields.style.display = 'block';
+
+                nameInput.required = false;
+                regInput.required = false;
+                grpInput.required = true;
+            }
+        }
+
+        // 2. KUONGEZA NA KUFUTA MEMBER ROW
+        function addMemberRow(nameVal = '', regVal = '') {
+            const dict = translations[currentLang];
+            const container = document.getElementById('members-container');
+            const row = document.createElement('div');
+            row.className = 'member-row';
+            row.innerHTML = `
+                <input type="text" class="m-name" placeholder="${dict.ph_m_name}" value="${nameVal}">
+                <input type="text" class="m-reg" placeholder="${dict.ph_m_reg}" value="${regVal}">
+                <button type="button" class="btn-remove-member" title="Remove" onclick="removeMemberRow(this)">&times;</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeMemberRow(btn) {
+            const container = document.getElementById('members-container');
+            if (container.children.length > 1) {
+                btn.parentElement.remove();
+            } else {
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'warning',
+                    title: currentLang === 'en' ? 'Group must have at least 1 member!' : 'Kikundi lazima kiwe na angalau mwanakikundi 1!',
+                    showConfirmButton: false,
+                    timer: 2500
+                });
+            }
+        }
+
+        // 3. AUTO-FILL KUTOKA LOCALSTORAGE (KWA INDIVIDUAL)
+        function checkSavedAutoFill() {
+            const savedName = localStorage.getItem('iaa_savedName');
+            const savedProg = localStorage.getItem('iaa_savedProgramme');
+            const savedReg = localStorage.getItem('iaa_savedRegNumber');
+
+            if (savedName && savedProg && savedReg) {
+                Swal.fire({
+                    title: currentLang === 'en' ? 'Personal Data Details!' : 'Taarifa Zako Zimehifadhiwa!',
+                    html: currentLang === 'en'
+                        ? 'Your Personal Details Are Available!<br>Do You Wish To Auto-fill?'
+                        : 'Taarifa zako za awali zinapatikana!<br>Ungependa zijazwe moja kwa moja?',
+                    icon: 'info',
+                    background: '#ffffff',
+                    color: '#0b3b60',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0b3b60',
+                    cancelButtonColor: '#d9232e',
+                    confirmButtonText: currentLang === 'en' ? 'Yes, Auto-fill' : 'Ndio, Jaza',
+                    cancelButtonText: currentLang === 'en' ? 'No' : 'Hapana'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('Name').value = savedName;
+                        document.getElementById('Programme').value = savedProg;
+                        document.getElementById('RegistrationNumber').value = savedReg;
+                    }
+                });
+            }
+        }
+
+        function updateCharCount() {
+            const q = document.getElementById('Question').value;
+            document.getElementById('QuestionCount').textContent = `${q.length} / 450`;
+        }
+
+        // 4. KUSUBMIT FOMU NA KUJENGA KARATASI YA PDF
+        document.getElementById('myForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const a4Page = document.getElementById('a4-page');
+            const campus = document.getElementById('Campus').value;
+            const prog = document.getElementById('Programme').value.trim();
+            const courseName = document.getElementById('ModuleName').value.trim();
+            const alpha = document.getElementById('ModuleCodeAlpha').value.trim();
+            const numb = document.getElementById('ModuleCodeNumb').value.trim();
+            const courseCode = `${alpha} ${numb}`;
+
+            const fTitle = document.getElementById('FacilitatorTitle').value;
+            const fName = document.getElementById('FacilitatorName').value.trim();
+            const fSur = document.getElementById('FacilitatorSur').value.trim();
+            const facilitator = `${fTitle} ${fName} ${fSur}`.trim();
+
+            const semester = document.getElementById('semester').value;
+            const academicYear = document.getElementById('AcademicYear').value.trim();
+
+            document.getElementById('out-campus').textContent = `(${campus})`;
+            const detailsTable = document.getElementById('main-details-table');
+            const membersSection = document.getElementById('out-members-section');
+
+            let fileNamePrefix = 'IAA_CoverPage';
+
+            if (currentMode === 'individual') {
+                a4Page.classList.add('is-individual');
+                const name = document.getElementById('Name').value.trim();
+                const reg = document.getElementById('RegistrationNumber').value.trim();
+
+                localStorage.setItem('iaa_savedName', name);
+                localStorage.setItem('iaa_savedProgramme', prog);
+                localStorage.setItem('iaa_savedRegNumber', reg);
+
+                fileNamePrefix = name.replace(/\s+/g, '_');
+                document.getElementById('out-title').textContent = 'INDIVIDUAL ASSIGNMENT';
+                membersSection.style.display = 'none';
+
+                detailsTable.innerHTML = `
+                    <tr><td class="col-label">NAME</td><td class="col-colon">:</td><td class="col-value">${name}</td></tr>
+                    <tr><td class="col-label">REGISTRATION NO</td><td class="col-colon">:</td><td class="col-value">${reg}</td></tr>
+                    <tr><td class="col-label">PROGRAMME</td><td class="col-colon">:</td><td class="col-value">${prog}</td></tr>
+                    <tr><td class="col-label">COURSE NAME</td><td class="col-colon">:</td><td class="col-value">${courseName}</td></tr>
+                    <tr><td class="col-label">COURSE CODE</td><td class="col-colon">:</td><td class="col-value">${courseCode}</td></tr>
+                    <tr><td class="col-label">FACILITATOR</td><td class="col-colon">:</td><td class="col-value">${facilitator}</td></tr>
+                    <tr><td class="col-label">SEMESTER</td><td class="col-colon">:</td><td class="col-value">${semester}</td></tr>
+                    <tr><td class="col-label">ACADEMIC YEAR</td><td class="col-colon">:</td><td class="col-value">${academicYear}</td></tr>
+                `;
+            } else {
+                // GROUP MODE
+                a4Page.classList.remove('is-individual');
+                const groupNo = document.getElementById('GroupNumber').value.trim();
+                const includeSign = document.getElementById('includeSignature').checked;
+                const rows = document.querySelectorAll('#members-container .member-row');
+
+                // Kusanya majina yaliyojazwa
+                const members = [];
+                rows.forEach(r => {
+                    const mName = r.querySelector('.m-name').value.trim();
+                    const mReg = r.querySelector('.m-reg').value.trim();
+                    if (mName !== '' || mReg !== '') {
+                        members.push({name: mName, reg: mReg});
+                    }
+                });
+
+                if (members.length === 0) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: currentLang === 'en' ? 'Missing Members' : 'Wanakikundi Wanakosekana',
+                        text: currentLang === 'en'
+                            ? 'Please enter at least one group member.'
+                            : 'Tafadhali jaza angalau jina la mwanakikundi mmoja.'
+                    });
+                    return;
+                }
+
+                fileNamePrefix = groupNo.replace(/\s+/g, '_');
+                document.getElementById('out-title').textContent = 'GROUP ASSIGNMENT';
+
+                detailsTable.innerHTML = `
+                    <tr><td class="col-label">GROUP NUMBER</td><td class="col-colon">:</td><td class="col-value">${groupNo}</td></tr>
+                    <tr><td class="col-label">PROGRAMME</td><td class="col-colon">:</td><td class="col-value">${prog}</td></tr>
+                    <tr><td class="col-label">COURSE NAME</td><td class="col-colon">:</td><td class="col-value">${courseName}</td></tr>
+                    <tr><td class="col-label">COURSE CODE</td><td class="col-colon">:</td><td class="col-value">${courseCode}</td></tr>
+                    <tr><td class="col-label">FACILITATOR</td><td class="col-colon">:</td><td class="col-value">${facilitator}</td></tr>
+                    <tr><td class="col-label">SEMESTER</td><td class="col-colon">:</td><td class="col-value">${semester}</td></tr>
+                    <tr><td class="col-label">ACADEMIC YEAR</td><td class="col-colon">:</td><td class="col-value">${academicYear}</td></tr>
+                `;
+
+                // Jenga Jedwali la Wanakikundi
+                membersSection.style.display = 'block';
+                const membersTable = document.getElementById('out-members-table');
+
+                let theadHTML = `
+                    <thead>
+                        <tr>
+                            <th class="sn-col">S/N</th>
+                            <th>FULL NAME</th>
+                            <th>REGISTRATION NO</th>
+                            ${includeSign ? '<th class="sign-col">SIGNATURE</th>' : ''}
+                        </tr>
+                    </thead>
+                `;
+
+                let tbodyHTML = '<tbody>';
+                members.forEach((m, index) => {
+                    tbodyHTML += `
+                        <tr>
+                            <td class="sn-col">${index + 1}</td>
+                            <td>${m.name}</td>
+                            <td>${m.reg}</td>
+                            ${includeSign ? '<td class="sign-col"></td>' : ''}
+                        </tr>
+                    `;
+                });
+                tbodyHTML += '</tbody>';
+
+                membersTable.innerHTML = theadHTML + tbodyHTML;
+            }
+
+            // Hifadhi jina la faili kwenye button ya download
+            document.getElementById('previewModal').dataset.filename = `${fileNamePrefix}_IAA_CoverPage.pdf`;
+
+            const question = document.getElementById('Question').value.trim();
+            if (question) {
+                document.getElementById('question-container').style.display = 'block';
+                document.getElementById('out-question').textContent = question;
+            } else {
+                document.getElementById('question-container').style.display = 'none';
+            }
+
+            // Onyesha Loader
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loaderText');
+            loader.style.display = 'flex';
+            loaderText.textContent = currentLang === 'en' ? 'Preparing cover page...' : 'Inatayarisha cover page...';
+
+            setTimeout(() => {
+                loaderText.textContent = currentLang === 'en' ? 'Cover page on its way!' : 'Cover page ipo tayari!';
+            }, 900);
+
+            setTimeout(() => {
+                loader.style.display = 'none';
+                document.getElementById('previewModal').style.display = 'flex';
+            }, 1800);
+        });
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        // 5. KUPAKUA PDF
+        function downloadPDF() {
+            const element = document.getElementById('a4-page');
+            const filename = document.getElementById('previewModal').dataset.filename || 'IAA_CoverPage.pdf';
+
+            const opt = {
+                margin: 0,
+                filename: filename,
+                image: {type: 'png', quality: 1.0},
+                html2canvas: {scale: 2, useCORS: true},
+                jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+
+</html>
