@@ -8,8 +8,8 @@
     <link rel="icon" href="logo.jpg" type="image/jpeg">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <!-- Maktaba ya PDF & SweetAlert2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Maktaba ya Picha (html2canvas) & SweetAlert2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
@@ -629,17 +629,18 @@
             font-size: 1rem;
         }
 
-        /* MODAL YA PDF */
+        /* MODAL YA PREVIEW & DOWNLOAD */
         .preview-modal {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.88);
             z-index: 10000;
             display: none;
             flex-direction: column;
             align-items: center;
-            padding: 20px;
+            padding: 16px;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .modal-actions {
@@ -670,10 +671,22 @@
             color: #fff;
         }
 
+        /* SEHEMU YA KUONYESHA KARATASI YA A4 KWA VIPIMO VYAKE */
+        .a4-viewport-stage {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+
         /* KARATASI HALISI YA A4 */
         #a4-wrapper {
             background: #fff;
             box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transform-origin: top center;
+            flex-shrink: 0;
         }
 
         #a4-page {
@@ -927,14 +940,13 @@
                 flex: 1;
             }
         }
-        
     </style>
 </head>
 
 <body>
 
     <!-- =========================================================
-         WELCOME / HOME PAGE (ONLY ON WEBSITE, NOT IN PDF COVERPAGE)
+         WELCOME / HOME PAGE (ONLY ON WEBSITE, NOT IN COVERPAGE)
          ========================================================= -->
     <div class="welcome-overlay" id="welcomePage">
         <!-- SVG Wave & Concentric Circle Decoration -->
@@ -960,8 +972,8 @@
         <!-- TOP NAVBAR -->
         <header class="hero-navbar">
             <div class="brand-box">
-                <img class="brand-logo-img" src="logo.jpg" alt="Logo"
-                    onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+                <img class="brand-logo-img" src="logo.jpg" crossOrigin="anonymous" alt="Logo"
+                    onerror="this.onerror=null;this.src='https://i.ibb.co/TsrzcjK/Gemini-Generated-Image-xskossxskossxsko.jpg';">
                 <div class="brand-title-text">COVERPAGE GENERATOR IAA<span></span></div>
             </div>
 
@@ -997,7 +1009,7 @@
             <h2 class="hero-iaa-subtitle">INSTITUTE OF ACCOUNTANCY ARUSHA</h2>
             <p class="hero-description" data-i18n="hero_desc">
                 Create clean, official Individual and Group Assignment cover pages for all IAA campuses in seconds.
-                Fill in your course details, preview your A4 sheet, and download an instant ready-to-print PDF.
+                Fill in your course details, preview your A4 sheet, and download an instant ready-to-print Image.
             </p>
 
             <div class="hero-cta-group">
@@ -1033,8 +1045,8 @@
         </div>
 
         <div class="banner">
-            <img src="iaa-logo.png" alt="IAA Logo"
-                onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
+            <img src="https://i.ibb.co/TsrzcjK/Gemini-Generated-Image-xskossxskossxsko.jpg" crossOrigin="anonymous"
+                alt="IAA Cover Logo" onerror="this.onerror=null;this.src='cover.jpg';">
         </div>
 
         <!-- KITUFE CHA KUBADILI INDIVIDUAL / GROUP -->
@@ -1191,43 +1203,48 @@
     <!-- PREVIEW & DOWNLOAD MODAL -->
     <div class="preview-modal" id="previewModal">
         <div class="modal-actions">
-            <button class="btn-action btn-pdf" onclick="downloadPDF()" data-i18n="btn_download_pdf">Download
-                PDF</button>
+            <button class="btn-action btn-pdf" id="btnDownloadImg" onclick="downloadImage()"
+                data-i18n="btn_download_img">Download
+                Image</button>
             <button class="btn-action btn-close" onclick="closePreview()" data-i18n="btn_edit_details">Edit
                 Details</button>
         </div>
 
-        <div id="a4-wrapper">
-            <div id="a4-page">
-                <div class="outer-border">
-                    <div class="inner-border">
-                        <div class="page-body-content">
-                            <div class="header-section">
-                                <img id="pdf-logo" src="iaa-logo.png" alt="IAA Logo"
-                                    onerror="this.src='https://assets.cpage.co.tz/assets/webCoverPageTempsAssets/IAA.png'">
-                                <div class="institute-title">INSTITUTE OF ACCOUNTANCY ARUSHA</div>
-                                <div class="campus-title" id="out-campus">(BABATI CAMPUS)</div>
+        <div class="a4-viewport-stage" id="a4Stage">
+            <div id="a4-wrapper">
+                <div id="a4-page">
+                    <div class="outer-border">
+                        <div class="inner-border">
+                            <div class="page-body-content">
+                                <div class="header-section">
+                                    <img id="pdf-logo"
+                                        src="https://i.ibb.co/TsrzcjK/Gemini-Generated-Image-xskossxskossxsko.jpg"
+                                        crossOrigin="anonymous" alt="IAA Cover Logo"
+                                        onerror="this.onerror=null;this.src='cover.jpg';">
+                                    <div class="institute-title">INSTITUTE OF ACCOUNTANCY ARUSHA</div>
+                                    <div class="campus-title" id="out-campus">(BABATI CAMPUS)</div>
+                                </div>
+
+                                <div class="individual-center-box">
+                                    <div class="assignment-type" id="out-title">INDIVIDUAL ASSIGNMENT</div>
+
+                                    <table class="details-table" id="main-details-table">
+                                        <!-- Taarifa zitajazwa hapa kulingana na Individual au Group -->
+                                    </table>
+                                </div>
+
+                                <!-- JEDWALI LA GROUP MEMBERS LITAONEKANA HAPA KAMA NI GROUP WORK -->
+                                <div class="members-table-wrapper" id="out-members-section" style="display: none;">
+                                    <div class="members-table-title">GROUP PARTICIPANTS:</div>
+                                    <table class="members-table" id="out-members-table">
+                                        <!-- Safu za jedwali zitajengwa na JavaScript -->
+                                    </table>
+                                </div>
                             </div>
 
-                            <div class="individual-center-box">
-                                <div class="assignment-type" id="out-title">INDIVIDUAL ASSIGNMENT</div>
-
-                                <table class="details-table" id="main-details-table">
-                                    <!-- Taarifa zitajazwa hapa kulingana na Individual au Group -->
-                                </table>
+                            <div class="footer-question" id="question-container">
+                                <strong>Question:</strong> <span id="out-question"></span>
                             </div>
-
-                            <!-- JEDWALI LA GROUP MEMBERS LITAONEKANA HAPA KAMA NI GROUP WORK -->
-                            <div class="members-table-wrapper" id="out-members-section" style="display: none;">
-                                <div class="members-table-title">GROUP PARTICIPANTS:</div>
-                                <table class="members-table" id="out-members-table">
-                                    <!-- Safu za jedwali zitajengwa na JavaScript -->
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="footer-question" id="question-container">
-                            <strong>Question:</strong> <span id="out-question"></span>
                         </div>
                     </div>
                 </div>
@@ -1247,7 +1264,7 @@
                 nav_group: "GROUP WORK",
                 nav_guide: "HOW IT WORKS",
                 hero_welcome: "Welcome",
-                hero_desc: "Create clean, official Individual and Group Assignment cover pages for all IAA campuses in seconds. Fill in your course details, preview your A4 sheet, and download an instant ready-to-print PDF.",
+                hero_desc: "Create clean, official Individual and Group Assignment cover pages for all IAA campuses in seconds. Fill in your course details, preview your A4 sheet, and download an instant ready-to-print Image.",
                 hero_btn_start: "START CREATING",
                 hero_btn_guide: "Read Guide",
                 btn_home: "← Home",
@@ -1282,7 +1299,7 @@
                 ph_question: "e.g. Discuss the importance of computer networks in modern organizations.",
                 hint_question: "Printed small at the bottom of your cover.",
                 btn_submit: "Submit & Generate Cover Page",
-                btn_download_pdf: "Download PDF",
+                btn_download_img: "Download Image",
                 btn_edit_details: "Edit Details",
                 ph_m_name: "Member Full Name",
                 ph_m_reg: "Reg Number",
@@ -1291,7 +1308,7 @@
                     <p><strong>1. Choose Assignment Type:</strong> Select <em>Individual Work</em> or <em>Group Work</em>.</p>
                     <p><strong>2. Select Your Campus:</strong> Choose Babati, Arusha, Dar es Salaam, Dodoma, or Songea.</p>
                     <p><strong>3. Fill Course Details:</strong> Enter your Name, Reg Number (or Group Members), Programme, Module Name & Code, and Facilitator.</p>
-                    <p><strong>4. Preview & Download:</strong> Click Submit to preview your official A4 Cover Page and download it as a PDF.</p>
+                    <p><strong>4. Preview & Download:</strong> Click Submit to preview your official A4 Cover Page and download it as an Image.</p>
                 </div>`
             },
             sw: {
@@ -1299,7 +1316,7 @@
                 nav_group: "KAZI YA KIKUNDI",
                 nav_guide: "MAELEKEZO",
                 hero_welcome: "Karibu",
-                hero_desc: "Tengeneza Cover Page safi na rasmi za kazi binafsi (Individual) na za kikundi (Group Assignment) kwa kampasi zote za IAA ndani ya sekunde chache. Jaza taarifa zako, kagua karatasi ya A4, kisha pakua PDF moja kwa moja.",
+                hero_desc: "Tengeneza Cover Page safi na rasmi za kazi binafsi (Individual) na za kikundi (Group Assignment) kwa kampasi zote za IAA ndani ya sekunde chache. Jaza taarifa zako, kagua karatasi ya A4, kisha pakua Picha moja kwa moja.",
                 hero_btn_start: "ANZA KUTENGENEZA",
                 hero_btn_guide: "Soma Maelekezo",
                 btn_home: "← Mwanzo",
@@ -1334,7 +1351,7 @@
                 ph_question: "Mfano: Elezea umuhimu wa mitandao ya kompyuta katika mashirika ya kisasa.",
                 hint_question: "Litachapishwa kwa maandishi madogo chini ya karatasi.",
                 btn_submit: "Tengeneza Cover Page",
-                btn_download_pdf: "Pakua PDF",
+                btn_download_img: "Pakua Picha",
                 btn_edit_details: "Hariri Taarifa",
                 ph_m_name: "Jina Kamili la Mwanakikundi",
                 ph_m_reg: "Namba ya Usajili",
@@ -1343,7 +1360,7 @@
                     <p><strong>1. Chagua Aina ya Kazi:</strong> Chagua <em>Kazi Binafsi (Individual)</em> au <em>Kazi ya Kikundi (Group)</em>.</p>
                     <p><strong>2. Chagua Kampasi:</strong> Chagua Babati, Arusha, Dar es Salaam, Dodoma, au Songea.</p>
                     <p><strong>3. Jaza Taarifa za Somo:</strong> Weka Jina, Namba ya Usajili (au majina ya wanakikundi), Kozi, Jina & Kodi ya Somo, na Mwalimu.</p>
-                    <p><strong>4. Kagua & Pakua PDF:</strong> Bonyeza kitufe cha kutengeneza, kagua muonekano wa karatasi ya A4 kisha pakua PDF.</p>
+                    <p><strong>4. Kagua & Pakua Picha:</strong> Bonyeza kitufe cha kutengeneza, kagua muonekano wa karatasi ya A4 kisha pakua Picha.</p>
                 </div>`
             }
         };
@@ -1379,37 +1396,50 @@
 
         function showGuideModal() {
             const dict = translations[currentLang];
-            Swal.fire({
-                title: dict.guide_title,
-                html: dict.guide_html,
-                icon: 'info',
-                confirmButtonColor: '#0b3b60',
-                confirmButtonText: currentLang === 'en' ? 'Got It!' : 'Nimeelewa!'
-            });
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: dict.guide_title,
+                    html: dict.guide_html,
+                    icon: 'info',
+                    confirmButtonColor: '#0b3b60',
+                    confirmButtonText: currentLang === 'en' ? 'Got It!' : 'Nimeelewa!'
+                });
+            }
         }
 
         // FUNGUA FOMU KUTOKA WELCOME PAGE NA KUANGALIA AUTO-FILL
         function enterGenerator(mode = null) {
-            if (mode) {
-                setAssignmentMode(mode);
-            }
+            try {
+                if (mode) {
+                    setAssignmentMode(mode);
+                }
+            } catch (e) { }
+
             const drawer = document.getElementById('mobileNavDrawer');
             if (drawer) drawer.classList.remove('open');
 
             const welcome = document.getElementById('welcomePage');
-            welcome.classList.add('hidden');
-            setTimeout(() => {
-                welcome.style.display = 'none';
-                checkSavedAutoFill();
-            }, 400);
+            if (welcome) {
+                welcome.classList.add('hidden');
+                welcome.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    welcome.style.display = 'none';
+                    try {
+                        checkSavedAutoFill();
+                    } catch (e) { }
+                }, 250);
+            }
         }
 
         function backToHome() {
             const welcome = document.getElementById('welcomePage');
-            welcome.style.display = 'flex';
-            setTimeout(() => {
-                welcome.classList.remove('hidden');
-            }, 20);
+            if (welcome) {
+                welcome.style.display = 'flex';
+                welcome.style.pointerEvents = 'auto';
+                setTimeout(() => {
+                    welcome.classList.remove('hidden');
+                }, 20);
+            }
         }
 
         // Ongeza mistari 3 ya kwanza ya wanakikundi ikifunguka
@@ -1470,7 +1500,7 @@
             const container = document.getElementById('members-container');
             if (container.children.length > 1) {
                 btn.parentElement.remove();
-            } else {
+            } else if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     toast: true,
                     position: 'top',
@@ -1488,7 +1518,7 @@
             const savedProg = localStorage.getItem('iaa_savedProgramme');
             const savedReg = localStorage.getItem('iaa_savedRegNumber');
 
-            if (savedName && savedProg && savedReg) {
+            if (savedName && savedProg && savedReg && typeof Swal !== 'undefined') {
                 Swal.fire({
                     title: currentLang === 'en' ? 'Personal Data Details!' : 'Taarifa Zako Zimehifadhiwa!',
                     html: currentLang === 'en'
@@ -1517,7 +1547,35 @@
             document.getElementById('QuestionCount').textContent = `${q.length} / 450`;
         }
 
-        // 4. KUSUBMIT FOMU NA KUJENGA KARATASI YA PDF
+        // KUPIMA KARATASI YA A4 ILI IONEKANE YOTE KWENYE SKRINI (SIMU NA PC)
+        function fitA4Preview() {
+            const modal = document.getElementById('previewModal');
+            if (modal.style.display === 'none' || !modal.style.display) return;
+
+            const wrapper = document.getElementById('a4-wrapper');
+            const stage = document.getElementById('a4Stage');
+            const page = document.getElementById('a4-page');
+
+            wrapper.style.transform = 'none';
+            stage.style.height = 'auto';
+
+            const pageWidth = page.offsetWidth;
+            const pageHeight = page.offsetHeight;
+            const availableWidth = window.innerWidth - 32;
+
+            if (availableWidth < pageWidth) {
+                const scale = availableWidth / pageWidth;
+                wrapper.style.transform = `scale(${scale})`;
+                stage.style.height = `${(pageHeight * scale) + 20}px`;
+            } else {
+                wrapper.style.transform = 'scale(1)';
+                stage.style.height = `${pageHeight + 20}px`;
+            }
+        }
+
+        window.addEventListener('resize', fitA4Preview);
+
+        // 4. KUSUBMIT FOMU NA KUJENGA KARATASI YA COVER PAGE
         document.getElementById('myForm').addEventListener('submit', function (e) {
             e.preventDefault();
 
@@ -1584,13 +1642,15 @@
                 });
 
                 if (members.length === 0) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: currentLang === 'en' ? 'Missing Members' : 'Wanakikundi Wanakosekana',
-                        text: currentLang === 'en'
-                            ? 'Please enter at least one group member.'
-                            : 'Tafadhali jaza angalau jina la mwanakikundi mmoja.'
-                    });
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            icon: 'error',
+                            title: currentLang === 'en' ? 'Missing Members' : 'Wanakikundi Wanakosekana',
+                            text: currentLang === 'en'
+                                ? 'Please enter at least one group member.'
+                                : 'Tafadhali jaza angalau jina la mwanakikundi mmoja.'
+                        });
+                    }
                     return;
                 }
 
@@ -1638,8 +1698,8 @@
                 membersTable.innerHTML = theadHTML + tbodyHTML;
             }
 
-            // Hifadhi jina la faili kwenye button ya download
-            document.getElementById('previewModal').dataset.filename = `${fileNamePrefix}_IAA_CoverPage.pdf`;
+            // Hifadhi jina la faili la picha kwenye modal
+            document.getElementById('previewModal').dataset.filename = `${fileNamePrefix}_IAA_CoverPage.png`;
 
             const question = document.getElementById('Question').value.trim();
             if (question) {
@@ -1662,6 +1722,7 @@
             setTimeout(() => {
                 loader.style.display = 'none';
                 document.getElementById('previewModal').style.display = 'flex';
+                fitA4Preview();
             }, 1800);
         });
 
@@ -1669,20 +1730,72 @@
             document.getElementById('previewModal').style.display = 'none';
         }
 
-        // 5. KUPAKUA PDF
-        function downloadPDF() {
+        // 5. KUPAKUA PICHA (PNG) KWA VIPIMO KAMILI VYA A4
+        function downloadImage() {
             const element = document.getElementById('a4-page');
-            const filename = document.getElementById('previewModal').dataset.filename || 'IAA_CoverPage.pdf';
+            const wrapper = document.getElementById('a4-wrapper');
+            const filename = document.getElementById('previewModal').dataset.filename || 'IAA_CoverPage.png';
+            const btn = document.getElementById('btnDownloadImg');
 
-            const opt = {
-                margin: 0,
-                filename: filename,
-                image: {type: 'png', quality: 1.0},
-                html2canvas: {scale: 2, useCORS: true},
-                jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}
-            };
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = currentLang === 'en' ? 'Downloading...' : 'Inapakua...';
 
-            html2pdf().set(opt).from(element).save();
+            const currentTransform = wrapper.style.transform;
+            wrapper.style.transform = 'none';
+
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: '#ffffff',
+                width: element.offsetWidth,
+                height: element.offsetHeight,
+                scrollX: 0,
+                scrollY: 0
+            }).then(canvas => {
+                wrapper.style.transform = currentTransform;
+
+                if (canvas.toBlob) {
+                    canvas.toBlob(blob => {
+                        if (!blob) {
+                            throw new Error('Blob generation failed');
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = filename;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                        btn.disabled = false;
+                        btn.textContent = originalText;
+                    }, 'image/png', 1.0);
+                } else {
+                    const link = document.createElement('a');
+                    link.download = filename;
+                    link.href = canvas.toDataURL('image/png', 1.0);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            }).catch(err => {
+                wrapper.style.transform = currentTransform;
+                btn.disabled = false;
+                btn.textContent = originalText;
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: currentLang === 'en' ? 'Download Failed' : 'Upakuaji Umeshindikana',
+                        text: err && err.message ? err.message : 'Check image CORS or run via local/web server.'
+                    });
+                }
+            });
         }
     </script>
 </body>
